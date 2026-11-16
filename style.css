@@ -747,3 +747,11 @@ h1, h2, h3 { margin: 0; font-weight: 700; }
 @keyframes flame { from { transform: scaleY(.9) } to { transform: scaleY(1.12) } }
 @keyframes swim { from { transform: translateX(-26px) } to { transform: translateX(8px) } }
 @media (prefers-reduced-motion: reduce) { .room-cat.wander, .room-svg * { animation: none !important; } }
+
+/* ===== v14: Zahlenreihe + Zehnerzahlen (Lernzettel-Figuren) ===== */
+.fig-seq { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; width: 100%; max-width: 340px; margin: 0 auto; }
+.fig-seq .fcell { min-width: 0; width: 100%; height: 44px; font-size: 1.15rem; padding: 0 2px; }
+.fig-tens { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.tens-row { display: grid; grid-template-columns: repeat(3, 64px); gap: 6px; }
+.tens-row .fcell { width: 100%; min-width: 0; }
+.tens-row .fcell.given { background: #f7fbe9; border-color: #c5d98a; }

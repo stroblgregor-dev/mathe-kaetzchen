@@ -29,6 +29,18 @@
     mem.settings.modulesKnown = ALL_MODULES;
     mem.profiles = mem.profiles || []; mem.packs = mem.packs || []; mem.attempts = mem.attempts || [];
     mem.seq = mem.seq || { profile: 0, pack: 0 };
+    // Mitgelieferte Schul-Pakete (js/schulpakete.js) einmalig übernehmen – danach normal umbenenn-/löschbar
+    mem.seeded = mem.seeded || [];
+    let added = false;
+    (window.SCHOOL_PACKS || []).forEach((sp) => {
+      if (mem.seeded.includes(sp.key)) return;
+      const tasks = (sp.tasks || []).map((t) => (window.KI ? KI.validateTask(t) : t)).filter(Boolean);
+      mem.seeded.push(sp.key); added = true;
+      if (!tasks.length) return;
+      mem.packs.push({ id: ++mem.seq.pack, title: sp.title, summary: sp.summary || "", emoji: sp.emoji || "📝", source: "lernzettel", tasks,
+        active: true, created: new Date().toISOString().slice(0, 19), meta: { builtin: sp.key, dropped: sp.tasks.length - tasks.length } });
+    });
+    if (added) { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* egal */ } }
     return mem;
   }
   function save() {

@@ -13,7 +13,9 @@
    - hfield:   Ausschnitt aus der Hundertertafel 3×3: cells zeilenweise (rechts +1, unten +10)
    - magictri: Zauberdreieck mit 1–6, target = Seitensumme; cells [oben, links Mitte, links unten, unten Mitte, rechts unten, rechts Mitte]
    - magicsq:  Zauberquadrat 3×3 mit 1–9, Summe 15 in jeder Reihe, Spalte und Diagonale
-   - sudoku4:  Mini-Sudoku 4×4 mit 1–4 (Zeile, Spalte und 2×2-Kästchen) */
+   - sudoku4:  Mini-Sudoku 4×4 mit 1–4 (Zeile, Spalte und 2×2-Kästchen)
+   - seq:      Zahlenreihe fortsetzen, step = Abstand (Standard 1): cells = alle Zahlen der Reihe
+   - tens:     Zehnerzahl dazwischen (z.B. 77 | 80 | 81): cells = je Zeile [links, Zehnerzahl, rechts] */
 (function () {
   "use strict";
 
@@ -67,6 +69,8 @@
       case "magictri": return v.length === 6 && validMagicTri(v, f.target);
       case "magicsq": return v.length === 9 && validMagicSq(v);
       case "sudoku4": return v.length === 16 && validSudoku(v);
+      case "seq": { const d = f.step || 1; return v.length >= 3 && v.every((x, i) => i === 0 || x - v[i - 1] === d); }
+      case "tens": return v.length >= 3 && v.length % 3 === 0 && v.every((x, i) => i % 3 !== 1 || (x % 10 === 0 && v[i - 1] < x && x < v[i + 1] && v[i + 1] - v[i - 1] < 10));
       default: return false;
     }
   }
@@ -139,6 +143,8 @@
       case "magictri": return `Jede Seite ergibt ${f.target}.`;
       case "magicsq": return "Jede Reihe, Spalte und Diagonale ergibt 15.";
       case "sudoku4": return "In jeder Zeile, Spalte und jedem Kästchen kommt 1, 2, 3 und 4 genau einmal vor.";
+      case "seq": return v.join(", ");
+      case "tens": return v.filter((_, i) => i % 3 === 1).map((x, k) => `${v[k * 3]} – ${x} – ${v[k * 3 + 2]}`).join(", ");
       default: return "";
     }
   }
@@ -156,6 +162,8 @@
     magictri: "Probiere: Große Zahlen in die Ecken machen große Seiten.",
     magicsq: "In die Mitte gehört die 5.",
     sudoku4: "Schau, welche Zahl in der Zeile, Spalte und im Kästchen noch fehlt.",
+    seq: "Zähle immer weiter: Jede Zahl ist um 1 größer als die davor.",
+    tens: "Welche Zehnerzahl (10, 20, 30 …) liegt zwischen den beiden Zahlen?",
   };
   const hint = (f) => HINTS[f.kind] || "";
 
@@ -222,6 +230,10 @@
           <div class="magic-goal">Jede Seite = <b>${f.target}</b> · Zahlen 1 bis 6</div></div>`;
       case "magicsq":
         return `<div class="fig fig-magicsq"><div class="ms-grid">${f.cells.map((_, i) => B(i, "sq")).join("")}</div><div class="magic-goal">Jede Reihe, Spalte, Diagonale = <b>15</b> · Zahlen 1 bis 9</div></div>`;
+      case "seq":
+        return `<div class="fig fig-seq">${f.cells.map((_, i) => B(i, "sq-cell")).join("")}</div>`;
+      case "tens":
+        return `<div class="fig fig-tens">${Array.from({ length: f.cells.length / 3 }, (_, r) => `<div class="tens-row">${B(r * 3)}${B(r * 3 + 1, "tens-mid")}${B(r * 3 + 2)}</div>`).join("")}</div>`;
       case "sudoku4":
         return `<div class="fig fig-sudoku"><div class="su-grid">${f.cells.map((_, i) => B(i, `su su-r${Math.floor(i / 4)} su-c${i % 4}`)).join("")}</div></div>`;
       default: return "";
