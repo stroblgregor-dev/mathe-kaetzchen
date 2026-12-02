@@ -15,7 +15,9 @@
    - magicsq:  Zauberquadrat 3×3 mit 1–9, Summe 15 in jeder Reihe, Spalte und Diagonale
    - sudoku4:  Mini-Sudoku 4×4 mit 1–4 (Zeile, Spalte und 2×2-Kästchen)
    - seq:      Zahlenreihe fortsetzen, step = Abstand (Standard 1): cells = alle Zahlen der Reihe
-   - tens:     Zehnerzahl dazwischen (z.B. 77 | 80 | 81): cells = je Zeile [links, Zehnerzahl, rechts] */
+   - tens:     Zehnerzahl dazwischen (z.B. 77 | 80 | 81): cells = je Zeile [links, Zehnerzahl, rechts]
+   - hpiece:   Ausschnitt aus der Hundertertafel in beliebiger Form; Lage ergibt sich aus der Zahl, shade = farbige Leerfelder, color
+   - opgrid:   Rechenkreuz 3×3 mit Pfeilen: h = [[op,op]×3] nach rechts, vd = [[op,op,op]×2] nach unten, cells zeilenweise */
 (function () {
   "use strict";
 
@@ -70,6 +72,14 @@
       case "magicsq": return v.length === 9 && validMagicSq(v);
       case "sudoku4": return v.length === 16 && validSudoku(v);
       case "seq": { const d = f.step || 1; return v.length >= 3 && v.every((x, i) => i === 0 || x - v[i - 1] === d); }
+      case "hpiece": return v.length >= 2 && v.every((x) => x >= 1 && x <= 100) && new Set(v).size === v.length && (f.shade || []).every((x) => !v.includes(x));
+      case "opgrid": {
+        const H = f.h || [], VD = f.vd || [];
+        if (v.length !== 9 || H.length !== 3 || VD.length !== 2) return false;
+        for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) if (v[r * 3 + c] + H[r][c] !== v[r * 3 + c + 1]) return false;
+        for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) if (v[r * 3 + c] + VD[r][c] !== v[(r + 1) * 3 + c]) return false;
+        return true;
+      }
       case "tens": return v.length >= 3 && v.length % 3 === 0 && v.every((x, i) => i % 3 !== 1 || (x % 10 === 0 && v[i - 1] < x && x < v[i + 1] && v[i + 1] - v[i - 1] < 10));
       default: return false;
     }
@@ -144,6 +154,8 @@
       case "magicsq": return "Jede Reihe, Spalte und Diagonale ergibt 15.";
       case "sudoku4": return "In jeder Zeile, Spalte und jedem Kästchen kommt 1, 2, 3 und 4 genau einmal vor.";
       case "seq": return v.join(", ");
+      case "hpiece": return "Nach rechts +1, nach links −1, nach unten +10, nach oben −10.";
+      case "opgrid": return [0, 1, 2].map((r) => v.slice(r * 3, r * 3 + 3).join(" → ")).join(" | ");
       case "tens": return v.filter((_, i) => i % 3 === 1).map((x, k) => `${v[k * 3]} – ${x} – ${v[k * 3 + 2]}`).join(", ");
       default: return "";
     }
@@ -163,6 +175,8 @@
     magicsq: "In die Mitte gehört die 5.",
     sudoku4: "Schau, welche Zahl in der Zeile, Spalte und im Kästchen noch fehlt.",
     seq: "Zähle immer weiter: Jede Zahl ist um 1 größer als die davor.",
+    hpiece: "Wie im Hunderterfeld: nach rechts +1, nach unten +10, nach oben −10.",
+    opgrid: "Fang bei der Zahl an, die schon dasteht, und rechne den Pfeilen nach.",
     tens: "Welche Zehnerzahl (10, 20, 30 …) liegt zwischen den beiden Zahlen?",
   };
   const hint = (f) => HINTS[f.kind] || "";
@@ -232,6 +246,25 @@
         return `<div class="fig fig-magicsq"><div class="ms-grid">${f.cells.map((_, i) => B(i, "sq")).join("")}</div><div class="magic-goal">Jede Reihe, Spalte, Diagonale = <b>15</b> · Zahlen 1 bis 9</div></div>`;
       case "seq":
         return `<div class="fig fig-seq">${f.cells.map((_, i) => B(i, "sq-cell")).join("")}</div>`;
+      case "hpiece": {
+        const rc = (n) => [Math.floor((n - 1) / 10), (n - 1) % 10];
+        const all = f.cells.map((c) => c.v).concat(f.shade || []).map(rc);
+        const r0 = Math.min(...all.map((x) => x[0])), c0 = Math.min(...all.map((x) => x[1]));
+        const nc = Math.max(...all.map((x) => x[1])) - c0 + 1;
+        const at = (n) => { const [r, c] = rc(n); return `grid-row:${r - r0 + 1};grid-column:${c - c0 + 1}`; };
+        return `<div class="fig fig-hpiece" style="--hc:${esc(f.color || "#f59e0b")};grid-template-columns:repeat(${nc}, 48px)">
+          ${(f.shade || []).map((n) => `<span class="hp-shade" style="${at(n)}"></span>`).join("")}
+          ${f.cells.map((c, i) => `<span class="hp-cell" style="${at(c.v)}">${B(i, "hp")}</span>`).join("")}</div>`;
+      }
+      case "opgrid": {
+        const op = (x) => (x < 0 ? "−" + Math.abs(x) : "+" + x);
+        let rows = "";
+        for (let r = 0; r < 3; r++) {
+          rows += `<div class="og-row">${B(r * 3)}<span class="og-h"><small>${op(f.h[r][0])}</small>→</span>${B(r * 3 + 1)}<span class="og-h"><small>${op(f.h[r][1])}</small>→</span>${B(r * 3 + 2)}</div>`;
+          if (r < 2) rows += `<div class="og-row og-vrow">${f.vd[r].map((x) => `<span class="og-v">↓<small>${op(x)}</small></span>`).join("")}</div>`;
+        }
+        return `<div class="fig fig-opgrid">${rows}</div>`;
+      }
       case "tens":
         return `<div class="fig fig-tens">${Array.from({ length: f.cells.length / 3 }, (_, r) => `<div class="tens-row">${B(r * 3)}${B(r * 3 + 1, "tens-mid")}${B(r * 3 + 2)}</div>`).join("")}</div>`;
       case "sudoku4":

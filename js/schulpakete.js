@@ -849,5 +849,794 @@ window.SCHOOL_PACKS = [
     "blocks": null
    }
   ]
+ },
+ {
+  "key": "ws-s22",
+  "title": "Hunderterfeld & Zweierreihe (S. 22)",
+  "emoji": "🐿️",
+  "summary": "Hunderterfeld-Ausschnitte, Rechnen mit Zehnerzahlen, Rechenkreuz, Zweierreihe, Zahlenrätsel",
+  "tasks": [
+   {
+    "type": "figure",
+    "skill": "hundert",
+    "prompt": "Welche Zahlen stehen im Hunderterfeld? Fülle die Form aus!",
+    "expr": null,
+    "answer": "",
+    "choices": [],
+    "unit": null,
+    "hint": null,
+    "explain": null,
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null,
+    "figure": {
+     "kind": "hpiece",
+     "color": "#f5a524",
+     "shade": [],
+     "cells": [
+      {
+       "v": 22,
+       "given": false
+      },
+      {
+       "v": 31,
+       "given": false
+      },
+      {
+       "v": 32,
+       "given": false
+      },
+      {
+       "v": 33,
+       "given": false
+      },
+      {
+       "v": 34,
+       "given": false
+      },
+      {
+       "v": 44,
+       "given": false
+      },
+      {
+       "v": 52,
+       "given": false
+      },
+      {
+       "v": 53,
+       "given": false
+      },
+      {
+       "v": 54,
+       "given": true
+      }
+     ]
+    }
+   },
+   {
+    "type": "figure",
+    "skill": "hundert",
+    "prompt": "Welche Zahlen stehen im Hunderterfeld? Fülle die Form aus!",
+    "expr": null,
+    "answer": "",
+    "choices": [],
+    "unit": null,
+    "hint": null,
+    "explain": null,
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null,
+    "figure": {
+     "kind": "hpiece",
+     "color": "#7cb342",
+     "shade": [
+      33
+     ],
+     "cells": [
+      {
+       "v": 23,
+       "given": false
+      },
+      {
+       "v": 32,
+       "given": false
+      },
+      {
+       "v": 34,
+       "given": false
+      },
+      {
+       "v": 43,
+       "given": false
+      },
+      {
+       "v": 44,
+       "given": true
+      },
+      {
+       "v": 45,
+       "given": false
+      },
+      {
+       "v": 46,
+       "given": false
+      },
+      {
+       "v": 54,
+       "given": false
+      },
+      {
+       "v": 64,
+       "given": false
+      }
+     ]
+    }
+   },
+   {
+    "type": "figure",
+    "skill": "hundert",
+    "prompt": "Welche Zahlen stehen im Hunderterfeld? Fülle die Form aus!",
+    "expr": null,
+    "answer": "",
+    "choices": [],
+    "unit": null,
+    "hint": null,
+    "explain": null,
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null,
+    "figure": {
+     "kind": "hpiece",
+     "color": "#a78bfa",
+     "shade": [],
+     "cells": [
+      {
+       "v": 66,
+       "given": false
+      },
+      {
+       "v": 67,
+       "given": false
+      },
+      {
+       "v": 76,
+       "given": false
+      },
+      {
+       "v": 86,
+       "given": false
+      },
+      {
+       "v": 96,
+       "given": false
+      },
+      {
+       "v": 97,
+       "given": true
+      }
+     ]
+    }
+   },
+   {
+    "type": "figure",
+    "skill": "hundert",
+    "prompt": "Welche Zahlen stehen im Hunderterfeld? Fülle die Form aus!",
+    "expr": null,
+    "answer": "",
+    "choices": [],
+    "unit": null,
+    "hint": null,
+    "explain": null,
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null,
+    "figure": {
+     "kind": "hpiece",
+     "color": "#ef5350",
+     "shade": [],
+     "cells": [
+      {
+       "v": 44,
+       "given": true
+      },
+      {
+       "v": 53,
+       "given": false
+      },
+      {
+       "v": 62,
+       "given": false
+      },
+      {
+       "v": 63,
+       "given": false
+      },
+      {
+       "v": 64,
+       "given": false
+      },
+      {
+       "v": 65,
+       "given": false
+      },
+      {
+       "v": 71,
+       "given": false
+      },
+      {
+       "v": 73,
+       "given": false
+      },
+      {
+       "v": 83,
+       "given": false
+      },
+      {
+       "v": 84,
+       "given": false
+      }
+     ]
+    }
+   },
+   {
+    "type": "figure",
+    "skill": "hundert",
+    "prompt": "Welche Zahlen stehen im Hunderterfeld? Fülle die Form aus!",
+    "expr": null,
+    "answer": "",
+    "choices": [],
+    "unit": null,
+    "hint": null,
+    "explain": null,
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null,
+    "figure": {
+     "kind": "hpiece",
+     "color": "#4fa3e0",
+     "shade": [
+      25
+     ],
+     "cells": [
+      {
+       "v": 15,
+       "given": false
+      },
+      {
+       "v": 24,
+       "given": false
+      },
+      {
+       "v": 26,
+       "given": true
+      },
+      {
+       "v": 35,
+       "given": false
+      },
+      {
+       "v": 44,
+       "given": false
+      },
+      {
+       "v": 53,
+       "given": false
+      }
+     ]
+    }
+   },
+   {
+    "type": "input",
+    "skill": "plus",
+    "prompt": "Rechne!",
+    "expr": "40 + 8 = ?",
+    "answer": "48",
+    "choices": [],
+    "unit": null,
+    "hint": "Schau auf die Einer!",
+    "explain": "40 + 8 = 48",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "input",
+    "skill": "minus",
+    "prompt": "Rechne!",
+    "expr": "47 − 7 = ?",
+    "answer": "40",
+    "choices": [],
+    "unit": null,
+    "hint": "Die Einer fallen weg – es bleibt eine Zehnerzahl.",
+    "explain": "47 − 7 = 40",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "input",
+    "skill": "plus",
+    "prompt": "Rechne!",
+    "expr": "80 + 6 = ?",
+    "answer": "86",
+    "choices": [],
+    "unit": null,
+    "hint": "Schau auf die Einer!",
+    "explain": "80 + 6 = 86",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "input",
+    "skill": "minus",
+    "prompt": "Rechne!",
+    "expr": "55 − 5 = ?",
+    "answer": "50",
+    "choices": [],
+    "unit": null,
+    "hint": "Die Einer fallen weg – es bleibt eine Zehnerzahl.",
+    "explain": "55 − 5 = 50",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "input",
+    "skill": "plus",
+    "prompt": "Rechne!",
+    "expr": "60 + 9 = ?",
+    "answer": "69",
+    "choices": [],
+    "unit": null,
+    "hint": "Schau auf die Einer!",
+    "explain": "60 + 9 = 69",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "input",
+    "skill": "minus",
+    "prompt": "Rechne!",
+    "expr": "72 − 2 = ?",
+    "answer": "70",
+    "choices": [],
+    "unit": null,
+    "hint": "Die Einer fallen weg – es bleibt eine Zehnerzahl.",
+    "explain": "72 − 2 = 70",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "input",
+    "skill": "plus",
+    "prompt": "Rechne!",
+    "expr": "90 + 4 = ?",
+    "answer": "94",
+    "choices": [],
+    "unit": null,
+    "hint": "Schau auf die Einer!",
+    "explain": "90 + 4 = 94",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "input",
+    "skill": "minus",
+    "prompt": "Rechne!",
+    "expr": "58 − 8 = ?",
+    "answer": "50",
+    "choices": [],
+    "unit": null,
+    "hint": "Die Einer fallen weg – es bleibt eine Zehnerzahl.",
+    "explain": "58 − 8 = 50",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "input",
+    "skill": "plus",
+    "prompt": "Rechne!",
+    "expr": "30 + 2 = ?",
+    "answer": "32",
+    "choices": [],
+    "unit": null,
+    "hint": "Schau auf die Einer!",
+    "explain": "30 + 2 = 32",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "input",
+    "skill": "minus",
+    "prompt": "Rechne!",
+    "expr": "97 − 7 = ?",
+    "answer": "90",
+    "choices": [],
+    "unit": null,
+    "hint": "Die Einer fallen weg – es bleibt eine Zehnerzahl.",
+    "explain": "97 − 7 = 90",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "figure",
+    "skill": "raetsel",
+    "prompt": "Rechne den Pfeilen nach!",
+    "expr": null,
+    "answer": "",
+    "choices": [],
+    "unit": null,
+    "hint": null,
+    "explain": null,
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null,
+    "figure": {
+     "kind": "opgrid",
+     "h": [
+      [
+       7,
+       3
+      ],
+      [
+       -8,
+       2
+      ],
+      [
+       -4,
+       -8
+      ]
+     ],
+     "vd": [
+      [
+       9,
+       -6,
+       -7
+      ],
+      [
+       -3,
+       1,
+       -9
+      ]
+     ],
+     "cells": [
+      {
+       "v": 20,
+       "given": true
+      },
+      {
+       "v": 27,
+       "given": false
+      },
+      {
+       "v": 30,
+       "given": false
+      },
+      {
+       "v": 29,
+       "given": false
+      },
+      {
+       "v": 21,
+       "given": false
+      },
+      {
+       "v": 23,
+       "given": false
+      },
+      {
+       "v": 26,
+       "given": false
+      },
+      {
+       "v": 22,
+       "given": false
+      },
+      {
+       "v": 14,
+       "given": false
+      }
+     ]
+    }
+   },
+   {
+    "type": "input",
+    "skill": "einmaleins",
+    "prompt": "Rechne!",
+    "expr": "4 · 2 = ?",
+    "answer": "8",
+    "choices": [],
+    "unit": null,
+    "hint": "· 2 heißt verdoppeln.",
+    "explain": "4 · 2 = 8",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "input",
+    "skill": "einmaleins",
+    "prompt": "Rechne!",
+    "expr": "2 · 2 = ?",
+    "answer": "4",
+    "choices": [],
+    "unit": null,
+    "hint": "· 2 heißt verdoppeln.",
+    "explain": "2 · 2 = 4",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "input",
+    "skill": "einmaleins",
+    "prompt": "Rechne!",
+    "expr": "8 · 2 = ?",
+    "answer": "16",
+    "choices": [],
+    "unit": null,
+    "hint": "· 2 heißt verdoppeln.",
+    "explain": "8 · 2 = 16",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "input",
+    "skill": "einmaleins",
+    "prompt": "Rechne!",
+    "expr": "5 · 2 = ?",
+    "answer": "10",
+    "choices": [],
+    "unit": null,
+    "hint": "· 2 heißt verdoppeln.",
+    "explain": "5 · 2 = 10",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "input",
+    "skill": "einmaleins",
+    "prompt": "Rechne!",
+    "expr": "6 · 2 = ?",
+    "answer": "12",
+    "choices": [],
+    "unit": null,
+    "hint": "· 2 heißt verdoppeln.",
+    "explain": "6 · 2 = 12",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "input",
+    "skill": "einmaleins",
+    "prompt": "Rechne!",
+    "expr": "0 · 2 = ?",
+    "answer": "0",
+    "choices": [],
+    "unit": null,
+    "hint": "Null mal irgendwas ist immer 0.",
+    "explain": "0 · 2 = 0",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "input",
+    "skill": "einmaleins",
+    "prompt": "Rechne!",
+    "expr": "9 · 2 = ?",
+    "answer": "18",
+    "choices": [],
+    "unit": null,
+    "hint": "· 2 heißt verdoppeln.",
+    "explain": "9 · 2 = 18",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "input",
+    "skill": "einmaleins",
+    "prompt": "Rechne!",
+    "expr": "10 · 2 = ?",
+    "answer": "20",
+    "choices": [],
+    "unit": null,
+    "hint": "· 2 heißt verdoppeln.",
+    "explain": "10 · 2 = 20",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "input",
+    "skill": "einmaleins",
+    "prompt": "Rechne!",
+    "expr": "3 · 2 = ?",
+    "answer": "6",
+    "choices": [],
+    "unit": null,
+    "hint": "· 2 heißt verdoppeln.",
+    "explain": "3 · 2 = 6",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "input",
+    "skill": "einmaleins",
+    "prompt": "Rechne!",
+    "expr": "1 · 2 = ?",
+    "answer": "2",
+    "choices": [],
+    "unit": null,
+    "hint": "· 2 heißt verdoppeln.",
+    "explain": "1 · 2 = 2",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "input",
+    "skill": "einmaleins",
+    "prompt": "Rechne!",
+    "expr": "7 · 2 = ?",
+    "answer": "14",
+    "choices": [],
+    "unit": null,
+    "hint": "· 2 heißt verdoppeln.",
+    "explain": "7 · 2 = 14",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "choice",
+    "skill": "zahlen100",
+    "prompt": "Welche Zahl steht im Hunderterfeld unter 82?",
+    "expr": null,
+    "answer": "92",
+    "choices": [
+     "76",
+     "92",
+     "53",
+     "35",
+     "69",
+     "49"
+    ],
+    "unit": null,
+    "hint": "Unter einer Zahl steht immer die Zahl + 10.",
+    "explain": "Es ist 92.",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "choice",
+    "skill": "zahlen100",
+    "prompt": "Welche Zahl hat 6 Zehner und 9 Einer?",
+    "expr": null,
+    "answer": "69",
+    "choices": [
+     "49",
+     "76",
+     "69",
+     "92",
+     "35",
+     "53"
+    ],
+    "unit": null,
+    "hint": "Erst die Zehner, dann die Einer.",
+    "explain": "Es ist 69.",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "choice",
+    "skill": "zahlen100",
+    "prompt": "Welche Zahl kommt vor 50?",
+    "expr": null,
+    "answer": "49",
+    "choices": [
+     "35",
+     "49",
+     "69",
+     "92",
+     "76",
+     "53"
+    ],
+    "unit": null,
+    "hint": "Vor heißt: 1 weniger.",
+    "explain": "Es ist 49.",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "choice",
+    "skill": "zahlen100",
+    "prompt": "Welche Zahl steht im Hunderterfeld links von 77?",
+    "expr": null,
+    "answer": "76",
+    "choices": [
+     "92",
+     "76",
+     "53",
+     "49",
+     "35",
+     "69"
+    ],
+    "unit": null,
+    "hint": "Links davon heißt: 1 weniger.",
+    "explain": "Es ist 76.",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   },
+   {
+    "type": "choice",
+    "skill": "zahlen100",
+    "prompt": "Welche Zahl denkt sich das Eichhörnchen? Es ist nicht die Zahl unter 82. Nicht die Zahl mit 6 Z und 9 E. Nicht die Zahl vor 50. Nicht die Zahl links von 77. Und von den zwei übrigen ist es die größere.",
+    "expr": null,
+    "answer": "53",
+    "choices": [
+     "76",
+     "69",
+     "49",
+     "92",
+     "53",
+     "35"
+    ],
+    "unit": null,
+    "hint": "Streiche 92, 69, 49 und 76. Welche zwei bleiben übrig?",
+    "explain": "Übrig bleiben 53 und 35 – die kleinere (35) wird gestrichen, also 53.",
+    "clock": null,
+    "money": null,
+    "numberline": null,
+    "blocks": null
+   }
+  ]
  }
 ];

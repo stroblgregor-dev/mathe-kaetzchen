@@ -1,5 +1,5 @@
 /* Offline-fähig: App-Dateien werden gecacht. Bei neuer Version CACHE hochzählen. */
-const CACHE = "mathe-kaetzchen-v14";
+const CACHE = "mathe-kaetzchen-v15";
 const ASSETS = ["./", "./index.html", "./style.css", "./manifest.json",
   "./js/cats.js", "./js/visuals.js", "./js/figures.js", "./js/room.js", "./js/ai.js", "./js/schulpakete.js", "./js/store.js", "./js/generators.js", "./js/app.js",
   "./icons/icon-180.png", "./icons/icon-192.png", "./icons/icon-512.png"];
