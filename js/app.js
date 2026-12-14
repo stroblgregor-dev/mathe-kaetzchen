@@ -4,6 +4,7 @@
 
   const { CATS, ACCESSORIES, SLOTS, WORLDS, TRICKS, catSVG } = window.Cats;
   const R = window.Room;
+  const Hof = window.Reiterhof;
   const MILESTONES = [25, 50, 100, 150, 200, 300, 400, 500, 750, 1000];
   const V = window.Visuals;
   const GEN = window.Generators;
@@ -238,6 +239,7 @@
     if (S.view === "cats") return renderCats();
     if (S.view === "shop") return renderShop();
     if (S.view === "room") return renderRoom();
+    if (Hof.views.includes(S.view)) return Hof.render();
     if (S.view === "parent") return renderParent();
   }
 
@@ -328,6 +330,7 @@
         <button class="pack-card own" data-act="packmenu" data-id="${p.id}"><span class="pe">${esc(p.emoji || "✏️")}</span>
           <span class="pt">${esc(p.title)}</span><span class="tag eigen">${p.count} Aufgaben</span>${packStatLine(p.id)}</button>`).join("")}</div>` : ""}
       ${werkstattHTML()}
+      ${Hof.homeCard()}
       <h2 class="sec">🎯 Üben</h2>
       <div class="modules">
         <button class="mod-card mix" data-act="pickmix"><span class="me">🌈</span><span class="mn">Bunte Mischung</span><span class="ml">von allem etwas</span></button>
@@ -2010,6 +2013,7 @@
     if (!el) { if (ev.target === $overlay && !$overlay.querySelector(".busy,.reveal")) hideOverlay(); return; }
     const act = el.dataset.act, d = el.dataset;
     try {
+      if (Hof.owns(act)) { await Hof.action(act, d, el); return; }
       switch (act) {
         case "reload": location.reload(); break;
         case "mute": S.muted = !S.muted; store("mk_muted", S.muted ? "1" : "0"); if (S.muted && "speechSynthesis" in window) speechSynthesis.cancel(); render(); break;
@@ -2177,6 +2181,7 @@
 
   // Tastatur (am PC)
   document.addEventListener("keydown", (ev) => {
+    if (S.view === "hofgame") { if (ev.target.tagName !== "INPUT") Hof.key(ev); return; }
     if (S.view !== "game" || !S.game || ev.target.tagName === "INPUT") return;
     const t = S.game.tasks[S.game.idx];
     if (S.game.feedback === "solution" && ev.key === "Enter") return nextTask();
@@ -2196,6 +2201,25 @@
   if ("serviceWorker" in navigator && window.isSecureContext) {
     navigator.serviceWorker.register("./service-worker.js").catch(() => {});
   }
+
+  // ------------------------------------------------------------------ Reiterhof (Einmaleins mit Pferden)
+  function hofCount(question, answer, correct, first, given) {
+    const s = st();
+    if (correct) {
+      s.total_correct++; S.profile.today_correct++;
+      if (s.last_day !== today()) {
+        s.streak = s.last_day === yesterday() ? s.streak + 1 : 1;
+        s.last_day = today(); s.best_streak = Math.max(s.best_streak, s.streak);
+      }
+    }
+    saveState();
+    api("/api/attempts", { json: { profile_id: S.profile.id, items: [{ module: "einmaleins", skill: "reiterhof", correct, first_try: first, question, answer, given }] } }).catch(() => {});
+  }
+  Hof.mount({
+    st, saveState, speak, sfx, esc, toast, showOverlay, hideOverlay, confetti, today, countCorrect: hofCount,
+    app: () => $app, view: () => S.view, render: () => render(),
+    setView: (v) => { hideOverlay(); S.view = v; render(); window.scrollTo(0, 0); },
+  });
 
   boot();
 })();

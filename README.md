@@ -9,6 +9,7 @@ Reine Web-App (PWA) ohne Server: läuft auf GitHub Pages, wird am Handy installi
   Zahlenfolgen, Forschen & Entdecken (Sudoku, Zauberdreieck/-quadrat, Kryptogramm),
   Rechengeschichten. Kätzchen-Leben (Futter, Pflege, Herzen, Wachsen), Laden, Erfolge, Jahreszeiten,
   65 Kätzchen in 6 Kätzchen-Welten, Katzenzimmer zum Einrichten, Tricks beibringen, wöchentliche Katzen-Show.
+  Reiterhof: Einmaleins mit Pferden – eine Rasse pro Malreihe (Fohlen → Jungpferd → Pferd), Bibi & Tina verraten Rechentricks, Reitstunde, Blitz-Ritt, Stall mit Pflege und Sattelkammer.
 - **Eltern (🔒 PIN, Start 1234):** Fortschritt, Lernzettel fotografieren → Claude baut ein Lernpaket,
   KI-Pakete erstellen, Pakete prüfen/freischalten, Einstellungen, Sicherung.
 
