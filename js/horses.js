@@ -49,6 +49,27 @@
     { id: "heunetz", name: "Heunetz", emoji: "🌾", price: 15, kind: "stall" },
     { id: "laterne", name: "Stall-Laterne", emoji: "🏮", price: 20, kind: "stall" },
     { id: "blumen", name: "Blumenkasten", emoji: "🌷", price: 25, kind: "stall" },
+    // v17: mehr Auswahl
+    { id: "zopfband", name: "Mähnen-Zopfbänder", emoji: "🎗️", price: 20, kind: "horse" },
+    { id: "gamaschen", name: "Bunte Gamaschen", emoji: "🧦", price: 25, kind: "horse" },
+    { id: "haube", name: "Ohren-Mütze", emoji: "🧢", price: 30, kind: "horse" },
+    { id: "rosadecke", name: "Rosa Glitzerdecke", emoji: "💗", price: 35, kind: "horse", group: "decke" },
+    { id: "sattel", name: "Reitsattel", emoji: "🏇", price: 45, kind: "horse" },
+    { id: "krone", name: "Prinzessinnen-Krone", emoji: "👑", price: 60, kind: "horse" },
+    { id: "sternendecke", name: "Sternen-Decke", emoji: "🌌", price: 70, kind: "horse", group: "decke" },
+    { id: "eimer", name: "Wassereimer", emoji: "🪣", price: 10, kind: "stall" },
+    { id: "hahn", name: "Hofhahn", emoji: "🐓", price: 30, kind: "stall" },
+    { id: "katze", name: "Stallkatze", emoji: "🐈", price: 35, kind: "stall" },
+    { id: "apfelbaum", name: "Apfelbaum", emoji: "🌳", price: 40, kind: "stall" },
+    { id: "christbaum", name: "Christbaum", emoji: "🎄", price: 40, kind: "stall" },
+    { id: "hund", name: "Hofhund", emoji: "🐕", price: 50, kind: "stall" },
+    { id: "pokal", name: "Pokal-Regal", emoji: "🏆", price: 60, kind: "stall" },
+    { id: "kutsche", name: "Hof-Kutsche", emoji: "🛞", price: 80, kind: "stall" },
+    // Leckerlis: immer wieder kaufbar, schenken Herzen
+    { id: "zucker", name: "Zuckerstück", emoji: "🧊", price: 2, kind: "treat", hearts: 1 },
+    { id: "apfel", name: "Apfel", emoji: "🍎", price: 3, kind: "treat", hearts: 1 },
+    { id: "muesli", name: "Pferdemüsli", emoji: "🥣", price: 4, kind: "treat", hearts: 1 },
+    { id: "kuchen", name: "Karottenkuchen", emoji: "🎂", price: 8, kind: "treat", hearts: 2 },
   ];
 
   // ------------------------------------------------------------------ Farb-Hilfen
@@ -90,6 +111,7 @@
     const hoof = sil ? "#bfae96" : (acc.glitzer ? "#f5c542" : b.hoof);
     const out = [], defs = [];
     defs.push(`<clipPath id="${id}lo"><rect x="0" y="${G - 46 * k}" width="220" height="60"/></clipPath>`);
+    defs.push(`<clipPath id="${id}ga"><rect x="0" y="${G - 30 * k}" width="220" height="${21 * k}"/></clipPath>`);
     defs.push(`<clipPath id="${id}so"><rect x="0" y="${G - 20 * k}" width="220" height="30"/></clipPath>`);
 
     // Beine (Koordinaten des erwachsenen Pferds, vertikal auf Beinlänge skaliert)
@@ -103,6 +125,7 @@
       o += `</g>`;
       if (b.points && !sil) o += `<g clip-path="url(#${id}lo)"><path d="${d}" fill="${isFar ? shade(b.points, -0.15) : b.points}" transform="${T}"/></g>`;
       if (sock && !sil) o += `<g clip-path="url(#${id}so)"><path d="${d}" fill="#f7f3ea" transform="${T}"/></g>`;
+      if (acc.gamaschen && !sil) o += `<g clip-path="url(#${id}ga)"><path d="${d}" fill="${isFar ? "#db2777" : "#f472b6"}" transform="${T}"/></g>`;
       const hx = isFront ? x : x - 1;
       const fe = b.feather && !sil && !foal ? `<path d="M${hx - 10},170 Q${hx - 9},152 ${hx},150 Q${hx + 9},152 ${hx + 11},170 Q${hx + 4},166 ${hx},170 Q${hx - 4},165 ${hx - 10},170 Z" fill="${isFar ? shade(b.feather, lum < 70 ? 0.06 : -0.1) : b.feather}"/>` : "";
       o += `<g transform="${T}">${fe}<path d="M${hx - 6.5},166 L${hx + 6.5},166 L${hx + 7.5},172 L${hx - 6.5},172 Z" fill="${isFar ? shade(hoof, -0.15) : hoof}"/></g>`;
@@ -148,7 +171,15 @@
       g.push(`<g clip-path="url(#${id}b)">${pat.join("")}</g>`);
     }
     // Decke
-    if (acc.decke && !sil && !foal) g.push(`<path d="M74,70 C90,74 108,74 128,64 L134,102 C112,110 92,110 72,106 Z" fill="#3b82f6"/><path d="M72,103 C92,107 112,107 134,99" stroke="#facc15" stroke-width="2.6" fill="none"/><path d="M90,72 L92,108" stroke="#2563eb" stroke-width="1.4"/>`);
+    const rug = (fill, trim, seam) => `<path d="M74,70 C90,74 108,74 128,64 L134,102 C112,110 92,110 72,106 Z" fill="${fill}"/><path d="M72,103 C92,107 112,107 134,99" stroke="${trim}" stroke-width="2.6" fill="none"/><path d="M90,72 L92,108" stroke="${seam}" stroke-width="1.4"/>`;
+    if (!sil && !foal) {
+      if (acc.sternendecke) g.push(rug("#1e3a8a", "#facc15", "#1e40af") + [[84, 84, 0.6], [104, 92, 0.5], [118, 80, 0.55], [96, 100, 0.4], [124, 96, 0.45]].map(([x, y, s]) => `<path transform="translate(${x},${y}) scale(${s})" d="M0,-7 L2,-2 7,-2 3,1.5 4.5,7 0,3.6 -4.5,7 -3,1.5 -7,-2 -2,-2z" fill="#fde68a"/>`).join(""));
+      else if (acc.rosadecke) g.push(rug("#f472b6", "#fff", "#db2777") + [[82, 82], [100, 96], [116, 84], [124, 98], [92, 90]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.5" fill="#fff" opacity=".9"/>`).join(""));
+      else if (acc.decke) g.push(rug("#3b82f6", "#facc15", "#2563eb"));
+      if (acc.sattel) g.push(`<path d="M86,73 C98,79 112,79 124,69 L127,90 C113,97 97,97 84,93 Z" fill="#fff" stroke="#d6d3d1" stroke-width="1"/>`,
+        `<path d="M92,73 C98,78 110,78 118,70 L120,80 C112,87 98,87 90,81 Z" fill="#8b4a2b"/><path d="M90,76 C87,68 92,65 96,73 Z" fill="#6b3720"/><path d="M116,71 C117,63 123,63 122,72 Z" fill="#6b3720"/>`,
+        `<path d="M111,84 L113,111" stroke="#57301c" stroke-width="3"/><path d="M104,84 L104,99" stroke="#57301c" stroke-width="1.6"/><path d="M100,99 h8 l-1,4 h-6 z" fill="#a8a29e"/>`);
+    }
     // Mähne
     const ml = foal ? 0.35 : (b.maneLen || 1) * (b.wild ? 1.12 : 1);
     const md = (v) => v * ml;
@@ -161,6 +192,10 @@
       g.push(`<path d="M158,20 C150,32 140,50 126,62 L${130 + md(2)},${68 + md(4)} L134,63 L${138 + md(2)},${64 + md(8)} L141,56 L${145 + md(3)},${54 + md(9)} L147,47 L${151 + md(3)},${44 + md(10)} L152,38 L${156 + md(3)},${35 + md(9)} L157,30 L${161 + md(2)},${29 + md(7)} L163,25 Z" fill="${mc}"/>`);
       g.push(`<path d="M155,26 C150,36 142,48 132,58" stroke="${shade(mc, parseInt(mc.slice(1), 16) < 0x333333 ? 0.2 : -0.15)}" stroke-width="1.4" fill="none" opacity=".55"/>`);
     }
+    if (acc.zopfband && !sil) ["#f472b6", "#60a5fa", "#facc15", "#a78bfa", "#f472b6"].forEach((c, i) => {
+      const t = 0.12 + i * 0.18, x = 157 - t * 29 + 3, y = 27 + t * 36 + (foal ? 0 : 3);
+      g.push(`<g transform="translate(${x},${y}) rotate(35)"><path d="M0,0 L-4,-3 L-4,3 Z M0,0 L4,-3 L4,3 Z" fill="${c}"/><circle r="1.3" fill="${shade(c, -0.25)}"/></g>`);
+    });
     // Kopf
     const mz = sil ? coat : (b.muzzle || shade(coat, lum < 70 ? 0.1 : lum > 200 ? -0.35 : -0.22));
     const face = b.arab && !foal ? "C178,32 182,48 191,57" : "C178,30 186,44 191,56";
@@ -190,6 +225,8 @@
     if (rainbow) hg.push(`<path d="M162,20 C168,20 172,26 171,32 L167,27 L165,31 Z" fill="${RAINBOW[2]}"/>`);
     else hg.push(`<path d="M161,20 C167,20 172,25 171,${foal ? 26 : 32} L167,27 L165,${foal ? 27 : 31} Z" fill="${mc}"/>`);
     if (b.horn && !sil) hg.push(`<path d="M166,22 L178,-4 L172,24 Z" fill="#fde68a" stroke="#eab308" stroke-width=".8"/><path d="M168,16 L174,14 M170,10 L175,8 M172,4 L176,2" stroke="#eab308" stroke-width="1"/>`);
+    if (acc.haube && !sil) hg.push(`<path d="M157,27 C158,18 168,15 175,24 L171,29 C167,24 161,24 159,30 Z" fill="#c4b5fd"/><path d="M159.5,22 L157.5,4 L167,19 Z" fill="#a78bfa"/><path d="M162.5,22 L164,3 L171.5,19 Z" fill="#a78bfa"/><path d="M158,27 C162,24 168,24 172,28" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 2" fill="none"/><circle cx="164" cy="3" r="2" fill="#f472b6"/>`);
+    if (acc.krone && !sil) hg.push(`<path d="M158,19 L158.5,9 L162,14 L165.5,6 L169,14 L172.5,9 L173,19 Z" fill="#facc15" stroke="#ca8a04" stroke-width=".9" stroke-linejoin="round"/><circle cx="165.5" cy="15" r="1.7" fill="#ec4899"/><circle cx="160.5" cy="16" r="1.1" fill="#60a5fa"/><circle cx="170.5" cy="16" r="1.1" fill="#60a5fa"/>`);
     if (acc.halfter && !sil) hg.push(`<path d="M161,26 C164,38 170,50 178,58 M176,52 C181,54 187,55 191,55 M178,58 C178,62 177,66 176,68" stroke="#ec4899" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="177" cy="56" r="1.8" fill="#facc15"/>`);
     if (acc.kranz && !sil) [[158, 22, "#f472b6"], [163, 18, "#facc15"], [168, 18, "#60a5fa"], [154, 27, "#facc15"], [172, 21, "#f472b6"]].forEach(([x, y, c]) => hg.push(`<circle cx="${x}" cy="${y}" r="3" fill="${c}"/><circle cx="${x}" cy="${y}" r="1" fill="#fff7d6"/>`));
     g.push(`<g transform="translate(160,32) scale(${hk}) translate(-160,-32)">${hg.join("")}</g>`);

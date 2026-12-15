@@ -28,7 +28,7 @@
   function hs() {
     const s = C.st();
     const h = s.hof = s.hof || {};
-    h.stars = h.stars || {}; h.carrots = h.carrots || 0; h.horses = h.horses || {}; h.items = h.items || [];
+    h.stars = h.stars || {}; h.carrots = h.carrots || 0; h.horses = h.horses || {}; h.items = h.items || []; h.treats = h.treats || {};
     h.facts = h.facts || {}; h.blitz = h.blitz || { best: null, wins: 0 }; if (h.tts === undefined) h.tts = true;
     h.rounds = h.rounds || 0;
     return h;
@@ -347,8 +347,28 @@
       <div class="hearts">${"❤️".repeat(o.hearts)}${"🤍".repeat(5 - o.hearts)}</div>
       <p class="muted small">${esc(b.fact)}</p>
       <div class="row wrap">${btn("hoffeed", "🥕", "Füttern", o.fed === d, o.fed === d ? "" : " <small>(1 🥕)</small>")}${btn("hofbrush", "🪮", "Striegeln", o.brushed === d)}${btn("hofhoof", "🧽", "Hufe pflegen", o.hoof === d)}</div>
+      ${treatRow(id)}
       ${own.length ? `<h3>Anziehen</h3><div class="row wrap">${own.map((i) => `<button class="chip ${o.acc[i.id] ? "on" : ""}" data-act="hofwear" data-id="${id}" data-item="${i.id}">${i.emoji} ${esc(i.name)}</button>`).join("")}</div>` : `<p class="muted small">In der 🧰 Sattelkammer gibt es Decken, Halfter und Blumenkränze.</p>`}
       <div class="row">${h.fav === id ? `<span class="pill">⭐ Lieblingspferd</span>` : `<button class="btn ghost" data-act="hoffav" data-id="${id}">⭐ Lieblingspferd</button>`}<button class="btn" data-act="hofclose">Fertig</button></div>`, anim || again ? "noslide" : "");
+  }
+  function treatRow(id) {
+    const h = hs(), have = HORSE_ITEMS.filter((i) => i.kind === "treat" && (h.treats[i.id] || 0) > 0);
+    if (!have.length) return "";
+    return `<h3>Leckerli geben</h3><div class="row wrap">${have.map((i) => `<button class="chip" data-act="hoftreat" data-id="${id}" data-item="${i.id}">${i.emoji} ${esc(i.name)} <small>×${h.treats[i.id]}</small></button>`).join("")}</div>`;
+  }
+  function giveTreat(id, item) {
+    const h = hs(), it = HORSE_ITEMS.find((i) => i.id === item), b = H.byId(id), o = horseState(id);
+    if (!it || !(h.treats[item] > 0)) return;
+    h.treats[item]--; o.hearts = Math.min(5, (o.hearts || 3) + (it.hearts || 1)); o.decayed = 0;
+    C.saveState(); C.sfx.ok();
+    C.toast(`${it.emoji} ${b.name} liebt ${it.name === "Apfel" ? "den Apfel" : it.name === "Pferdemüsli" ? "das Müsli" : it.name === "Zuckerstück" ? "das Zuckerstück" : "den Karottenkuchen"}! *mampf*`);
+    horseDialog(id, "happy-jump");
+  }
+  function wear(id, item) {
+    const o = horseState(id), it = HORSE_ITEMS.find((i) => i.id === item), grp = (x) => x.group || x.id;
+    if (o.acc[item]) { delete o.acc[item]; return; }
+    if (it) HORSE_ITEMS.forEach((x) => { if (x.id !== item && x.kind === "horse" && grp(x) === grp(it)) delete o.acc[x.id]; });
+    o.acc[item] = true;
   }
   function care(kind, id) {
     const o = horseState(id), h = hs(), d = C.today(), b = H.byId(id);
@@ -368,20 +388,25 @@
   function shopHTML() {
     const h = hs();
     const card = (i) => {
+      if (i.kind === "treat") return `<button class="shop-item hof-item" data-act="hofbuy" data-id="${i.id}">
+        <span class="si-emoji">${i.emoji}</span><b>${esc(i.name)}</b><small class="muted">${"❤️".repeat(i.hearts || 1)} · du hast ${h.treats[i.id] || 0}</small><span class="price">${i.price} 🥕</span></button>`;
       const have = h.items.includes(i.id);
       return `<button class="shop-item hof-item ${have ? "owned" : ""}" data-act="hofbuy" data-id="${i.id}" ${have ? "disabled" : ""}>
         <span class="si-emoji">${i.emoji}</span><b>${esc(i.name)}</b><span class="price">${have ? "✔ gekauft" : `${i.price} 🥕`}</span></button>`;
     };
     return `<p class="muted center">Karotten bekommst du für jede gleich richtige Aufgabe am Reiterhof.</p>
-      <h2 class="sec">🐴 Für deine Pferde</h2><div class="shop-grid">${HORSE_ITEMS.filter((i) => i.kind === "horse").map(card).join("")}</div>
-      <h2 class="sec">🏠 Für den Stall</h2><div class="shop-grid">${HORSE_ITEMS.filter((i) => i.kind === "stall").map(card).join("")}</div>`;
+      <h2 class="sec">🍎 Leckerlis</h2><p class="muted small center">Immer wieder kaufen – im Stall verfüttern schenkt deinem Pferd Herzen.</p><div class="shop-grid">${HORSE_ITEMS.filter((i) => i.kind === "treat").map(card).join("")}</div>
+      <h2 class="sec">🐴 Für deine Pferde</h2><div class="shop-grid">${HORSE_ITEMS.filter((i) => i.kind === "horse").sort((a, b) => a.price - b.price).map(card).join("")}</div>
+      <h2 class="sec">🏠 Für den Stall</h2><div class="shop-grid">${HORSE_ITEMS.filter((i) => i.kind === "stall").sort((a, b) => a.price - b.price).map(card).join("")}</div>`;
   }
   function buy(id) {
     const h = hs(), it = HORSE_ITEMS.find((i) => i.id === id);
-    if (!it || h.items.includes(id)) return;
+    if (!it || (it.kind !== "treat" && h.items.includes(id))) return;
     if (h.carrots < it.price) { C.toast(`Dir fehlen noch ${it.price - h.carrots} 🥕 – auf zur Reitstunde!`); return; }
-    h.carrots -= it.price; h.items.push(id);
-    if (it.kind === "horse") { const f = favHorse(); if (f) horseState(f.id).acc[id] = true; }
+    h.carrots -= it.price;
+    if (it.kind === "treat") { h.treats[id] = (h.treats[id] || 0) + 1; C.saveState(); C.sfx.coin(); C.toast(`${it.emoji} ${it.name} gekauft – verfüttere es im Stall!`); C.render(); return; }
+    h.items.push(id);
+    if (it.kind === "horse") { const f = favHorse(); if (f) wear(f.id, id); }
     C.saveState(); C.sfx.coin(); C.toast(`${it.emoji} ${it.name} gehört jetzt dir!`); C.render();
   }
 
@@ -499,7 +524,8 @@
       case "hoffeed": care("feed", d.id); break;
       case "hofbrush": care("brush", d.id); break;
       case "hofhoof": care("hoof", d.id); break;
-      case "hofwear": { const o = horseState(d.id); if (o.acc[d.item]) delete o.acc[d.item]; else o.acc[d.item] = true; C.saveState(); C.sfx.tap(); horseDialog(d.id, null, true); break; }
+      case "hoftreat": giveTreat(d.id, d.item); break;
+      case "hofwear": { wear(d.id, d.item); C.saveState(); C.sfx.tap(); horseDialog(d.id, null, true); break; }
       case "hoffav": h.fav = d.id; C.saveState(); horseDialog(d.id, null, true); break;
       case "hofclose": C.hideOverlay(); C.render(); break;
       case "hofbuy": buy(d.id); break;
